@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "tailwindcss";
+@import "react-datepicker/dist/react-datepicker.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 여행 일정 플래너 달력 디자인 */
+
+.travel-calendar.react-datepicker {
+  font-size: 16px;
+  border: 1px solid #bae6fd;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.travel-calendar .react-datepicker__header {
+  background-color: #f0f9ff;
+  border-bottom: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding-top: 16px;
+}
+
+.travel-calendar .react-datepicker__current-month {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0369a1;
+  margin-bottom: 12px;
+}
+
+.travel-calendar .react-datepicker__day,
+.travel-calendar .react-datepicker__day-name {
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  margin: 3px;
+  font-size: 16px;
+}
+
+.travel-calendar .react-datepicker__day:hover {
+  background-color: #e0f2fe;
+  border-radius: 10px;
+}
+
+.travel-calendar .react-datepicker__day--selected,
+.travel-calendar .react-datepicker__day--selected:hover {
+  background-color: #0ea5e9;
+  color: white;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.travel-calendar .react-datepicker__navigation {
+  top: 24px;
+}
+
+.react-datepicker-popper {
+  z-index: 100 !important;
+}
+/* 일요일 빨간색 */
+.travel-calendar .react-datepicker__day-name:first-child,
+.travel-calendar .react-datepicker__week .react-datepicker__day:first-child {
+  color: #ef4444 !important;
+}
+
+/* 토요일 파란색 */
+.travel-calendar .react-datepicker__day-name:last-child,
+.travel-calendar .react-datepicker__week .react-datepicker__day:last-child {
+  color: #0284c7 !important;
+}
+
+/* 이전 달, 다음 달 날짜 */
+.travel-calendar .react-datepicker__day--outside-month {
+  color: #cbd5e1 !important;
+}
+
+/* 여행 기간 */
+.travel-calendar .react-datepicker__day--in-range,
+.travel-calendar .react-datepicker__day--in-selecting-range {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-radius: 6px;
+}
+
+/* 출발일 및 종료일 */
+.travel-calendar .react-datepicker__day--range-start,
+.travel-calendar .react-datepicker__day--range-end,
+.travel-calendar .react-datepicker__day--selected {
+  background-color: #0ea5e9 !important;
+  color: white !important;
+  border-radius: 10px;
+}
+
+/* 입력창 선택 테두리 */
+.react-datepicker-wrapper input:focus {
+  outline: none !important;
+  border-color: #0ea5e9 !important;
+}
+
+/* 월 이동 화살표 */
+.travel-calendar .react-datepicker__navigation-icon::before {
+  border-color: #0284c7 !important;
+}
+
+/* 이전 달과 다음 달 날짜는 회색으로 표시 */
+.travel-calendar .react-datepicker__week
+.react-datepicker__day--outside-month {
+  color: #cbd5e1 !important;
+}
+
+/* 선택된 출발일과 종료일은 흰색으로 표시 */
+.travel-calendar .react-datepicker__week
+.react-datepicker__day--range-start,
+.travel-calendar .react-datepicker__week
+.react-datepicker__day--range-end,
+.travel-calendar .react-datepicker__week
+.react-datepicker__day--selected {
+  color: #ffffff !important;
+}
+
+/* PDF 출력 전용 화면 */
+.trip-print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  body *:not(.trip-print-area):not(.trip-print-area *):not(:has(.trip-print-area)) {
+    display: none !important;
+  }
+
+  .trip-print-area,
+  .trip-print-area * {
+    visibility: visible;
+  }
+
+  .trip-print-area {
+    display: block !important;
+    position: static !important;
+    width: 100%;
+    background: white;
+    color: black;
+    font-size: 11px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .trip-print-area tr {
+    break-inside: avoid;
+  }
+
+  .trip-print-area h2 {
+    break-after: avoid;
+  }
+
+  .trip-print-area thead {
+    display: table-header-group;
+  }
+}
+
+/* PDF 표 및 페이지 나눔 개선 */
+@media print {
+  .trip-print-area table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .trip-print-area td {
+    overflow-wrap: anywhere;
+  }
+
+  .trip-print-area tr {
+    break-inside: avoid;
+  }
+
+  .trip-print-area h2 {
+    break-after: avoid;
+  }
+
+  .trip-print-area section > div {
+    break-inside: avoid;
+  }
+}
+/* PDF 빈 페이지 및 경비 영역 잘림 방지 */
+@media print {
+  html,
+  body,
+  main {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .trip-print-area {
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .trip-print-area section:last-of-type {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+/* 전체 여행 경비 박스 분리 방지 */
+@media print {
+  .trip-print-area .print-budget-summary {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* PDF 전체 경비 요약 페이지 최적화 */
+@media print {
+  .print-budget-summary {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+/* PDF 페이지별 반복 머리글 */
+@media print {
+  @page {
+    margin-top: 20mm;
+    margin-bottom: 15mm;
+
+    @top-center {
+      font-size: 10pt;
+      font-weight: bold;
+      color: #0369a1;
+    }
+  }
+
+  .trip-print-area > section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* DAY별 일정표와 경비 요약 분리 방지 */
+@media print {
+  .print-day {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-before: auto !important;
+    break-after: auto !important;
+  }
+}
+/* PDF 페이지 분할 오류 개선 */
+@media print {
+  html,
+  body,
+  main:has(.trip-print-area),
+  .trip-print-area {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .trip-print-area .print-day {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
